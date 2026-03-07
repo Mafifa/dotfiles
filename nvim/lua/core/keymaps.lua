@@ -9,18 +9,20 @@ keymap({'n', 'i'}, '<C-s>', '<Esc>:w<CR>')
 keymap('n', '<Leader>v', ':vsplit<CR>', opts)
 keymap('n', '<Leader>h', ':split<CR>', opts)
 
--- Navegación de ventanas
-keymap('n', '<C-Left>', '<C-w>h', opts)
-keymap('n', '<C-Down>', '<C-w>j', opts)
-keymap('n', '<C-Up>', '<C-w>k', opts)
-keymap('n', '<C-Right>', '<C-w>l', opts)
-
 -- Bufferline (Tabs)
 keymap('n', '<S-l>', ':BufferLineCycleNext<CR>', opts)
-keymap('n', '<S-h>', ':BufferLineCyclePrev<CR>', opts)
+keymap('n', '<S-j>', ':BufferLineCyclePrev<CR>', opts)
 keymap('n', '<Leader>x', ':bdelete<CR>', opts)
 
 -- Nvim Tree
 keymap('n', '<C-b>', ':NvimTreeToggle<CR>', opts)
 
+-- Moverse con ijkl (T invertida)
+keymap({'n', 'v', 'o'}, 'i', 'k', { noremap = true }) -- i arriba
+keymap({'n', 'v', 'o'}, 'j', 'h', { noremap = true }) -- j izquierda
+keymap({'n', 'v', 'o'}, 'k', 'j', { noremap = true }) -- k abajo
+keymap({'n', 'v', 'o'}, 'l', 'l', { noremap = true }) -- l derecha (se mantiene)
 
+-- Reasignar las funciones perdidas
+keymap('n', 'h', 'i', { noremap = true }) -- h ahora es Insertar
+keymap('n', 'H', 'I', { noremap = true }) -- H ahora es Insertar al inicio de línea

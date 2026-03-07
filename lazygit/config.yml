@@ -1,0 +1,38 @@
+# Archivo: config.yml
+# Configuración corregida para navegación ijkl (T invertida)
+
+keybinding:
+  universal:
+    # Movimiento principal (ijkl)
+    prevItem: 'i'        # Arriba (Anterior)
+    nextItem: 'k'        # Abajo (Siguiente)
+    prevBlock: 'j'       # Izquierda (Panel anterior)
+    nextBlock: 'l'       # Derecha (Panel siguiente)
+
+    # Scroll para el panel de Diff
+    # Usamos <c-u> y <c-d> porque <c-i> no es una tecla válida en la doc
+    scrollUpMain: '<c-u>'
+    scrollDownMain: '<c-d>'
+
+    # Deshabilitar las teclas originales/alternativas para evitar duplicidad
+    prevItem-alt: '<disabled>'
+    nextItem-alt: '<disabled>'
+    prevBlock-alt: '<disabled>'
+    nextBlock-alt: '<disabled>'
+
+  commits:
+    # 'i' era Rebase Interactivo originalmente
+    # Lo movemos a 'R' (Shift+R) como habías planeado
+    startInteractiveRebase: 'R' 
+    # 'r' se mantiene para Reword
+    rewordCommit: 'r'
+
+  files:
+    # 'i' era Ignore originalmente
+    # Lo movemos a 'I' (Shift+I) para liberar la 'i' minúscula
+    ignoreFile: 'I'
+
+  branches:
+    # En el panel de ramas, 'i' se usa para git-flow
+    # Lo movemos a 'X' para que no bloquee tu navegación 'i' (Arriba)
+    setupGitFlow: 'X'
